@@ -1,19 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* The ground at night. Also the ink used over light skies. */
+  --color-ground: #10202b;
+  --color-night: #16344a;
+  --color-dusk: #7fb0b6;
+  --color-coral: #ee7b54;
+  --color-sun: #ffd58a;
+  --color-morning: #d6ebea;
+  --color-pale: #e9f0ee;
+  --color-haze: #a9bfc6;
+  --font-display: var(--font-big-shoulders), sans-serif;
+  --font-text: var(--font-instrument), sans-serif;
+  --font-signature: var(--font-inkburrow), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    /* Height of the fixed header, so it never covers a link's target. */
+    scroll-padding-top: 4rem;
+
+    @media (width >= 48rem) {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-pale);
+    font-family: var(--font-text);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility section-title {
+  font-size: clamp(3.5rem, 13vw, 9rem);
+  line-height: 0.85;
+}
+
+@utility text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+/* The logo file is white; the mask lets it take the text colour. */
+@utility logo {
+  background: currentColor;
+  mask: url("/images/logos/logo-original.png") center / contain no-repeat;
+}
+
+/* A piece of scenery: sits behind the content and never catches the pointer. */
+@utility scenery {
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+
+@utility sky-dusk {
+  background: linear-gradient(
+    var(--color-dusk),
+    #c9b9a4 34%,
+    #f4a578 56%,
+    var(--color-coral) 78%
+  );
+}
+
+@utility sky-dawn {
+  background: linear-gradient(
+    var(--color-night),
+    #47798a 28svh,
+    #f0a07a 58svh,
+    var(--color-sun) 78svh,
+    var(--color-morning) 115svh
+  );
+}
+
+@utility sky-morning {
+  background: linear-gradient(var(--color-morning), #ffe6b8 75%);
+}
+
+/* Written left to right. The negative insets leave room for long strokes. */
+@utility signature {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: write 1s ease-in-out 0.2s backwards;
+  }
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-30% 100% -30% -10%);
+  }
+  to {
+    clip-path: inset(-30% -10% -30% -10%);
+  }
 }
